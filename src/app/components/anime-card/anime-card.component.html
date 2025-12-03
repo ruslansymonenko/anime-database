@@ -1,0 +1,28 @@
+<div class="anime-card">
+  <div class="card-image">
+    <img
+      [src]="anime.imageUrl ?? '/no-img.jpg'"
+      [alt]="anime.title"
+      (error)="onImageError($event)"
+    />
+    <div class="status-badge" [ngClass]="anime.status.toLowerCase()">
+      {{ anime.status }}
+    </div>
+  </div>
+  <div class="card-content">
+    <h3 class="card-title">{{ anime.title }}</h3>
+    <div class="card-meta">
+      <span class="rating">⭐ {{ anime.rating }}/10</span>
+      <span class="episodes">{{ anime.episodes }} eps</span>
+    </div>
+    <div class="genres">
+      <span class="genre-tag" *ngFor="let genre of anime.genres.slice(0, 3)">{{
+        genre
+      }}</span>
+    </div>
+    <p class="description">{{ anime.description }}</p>
+    <div class="card-footer">
+      <span class="year">{{ anime.year }}</span>
+    </div>
+  </div>
+</div>

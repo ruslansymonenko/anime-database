@@ -1,0 +1,25 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <h1>{{ title }}</h1></a
+        >
+      </div>
+      <nav class="nav">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Home</a
+        >
+        <a routerLink="/anime-list" routerLinkActive="active">Anime List</a>
+        <a routerLink="/about" routerLinkActive="active">About</a>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,92 @@
+<div class="about-page">
+  <section class="about-hero">
+    <div class="container">
+      <h1>About Anime Database</h1>
+      <p class="subtitle">Your trusted companion in the world of anime</p>
+    </div>
+  </section>
+
+  <section class="about-content">
+    <div class="container">
+      <div class="content-block">
+        <h2>Our Mission</h2>
+        <p>
+          Anime Database was created with a simple mission: to provide anime
+          fans with a comprehensive, easy-to-use platform for discovering and
+          tracking their favorite anime series. We believe that every anime fan
+          deserves access to accurate information, community ratings, and a
+          seamless browsing experience.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>What We Offer</h2>
+        <div class="features-list">
+          <div class="feature-item">
+            <h3>📊 Comprehensive Database</h3>
+            <p>
+              Access detailed information about thousands of anime titles, from
+              classics to the latest releases.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>⭐ Community Ratings</h3>
+            <p>
+              See what other fans think with our community-driven rating system.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>🔍 Smart Search</h3>
+            <p>
+              Find exactly what you're looking for with our advanced search and
+              filtering options.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Responsive Design</h3>
+            <p>
+              Enjoy a seamless experience across all your devices - desktop,
+              tablet, or mobile.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <h2>By the Numbers</h2>
+        <div class="stats-grid">
+          <div class="stat-card" *ngFor="let stat of stats">
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Our Story</h2>
+        <p>
+          Founded in 2025, Anime Database started as a passion project by anime
+          enthusiasts who wanted to create a better way to explore and discover
+          anime. What began as a small collection has grown into a comprehensive
+          platform serving thousands of users worldwide.
+        </p>
+        <p>
+          We're constantly working to improve our platform, add new features,
+          and provide the best possible experience for anime fans everywhere.
+          Your feedback and support help us grow and improve every day.
+        </p>
+      </div>
+
+      <div class="team-section">
+        <h2>Our Team</h2>
+        <div class="team-grid">
+          <div class="team-card" *ngFor="let member of teamMembers">
+            <h3>{{ member.name }}</h3>
+            <p class="role">{{ member.role }}</p>
+            <p>{{ member.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
