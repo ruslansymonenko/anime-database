@@ -3,6 +3,23 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, of, catchError, map } from 'rxjs';
 import { Anime, JikanAnimeResponse, JikanAnime } from '../models/anime.model';
 
+export interface AnimeFilters {
+  status?: 'airing' | 'complete' | 'upcoming';
+  rating?: string;
+  orderBy?: 'score' | 'title' | 'episodes' | 'start_date';
+  sort?: 'asc' | 'desc';
+  genre?: string;
+}
+
+export interface PaginatedAnimeResponse {
+  animeList: Anime[];
+  pagination: {
+    currentPage: number;
+    lastPage: number;
+    hasNextPage: boolean;
+  };
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -25,6 +42,41 @@ export class AnimeService {
         ),
         catchError(this.handleError<Anime[]>('getTopAnimeFromAPI', []))
       );
+  }
+
+  getAnimeWithPagination(
+    page: number = 1,
+    limit: number = 12,
+    filters?: AnimeFilters
+  ): Observable<PaginatedAnimeResponse> {
+    let url = `${this.API_URL}/anime?page=${page}&limit=${limit}`;
+
+    if (filters) {
+      if (filters.status) url += `&status=${filters.status}`;
+      if (filters.rating) url += `&rating=${filters.rating}`;
+      if (filters.orderBy) url += `&order_by=${filters.orderBy}`;
+      if (filters.sort) url += `&sort=${filters.sort}`;
+      if (filters.genre) url += `&genres=${filters.genre}`;
+    }
+
+    return this.http.get<JikanAnimeResponse>(url).pipe(
+      map((response) => ({
+        animeList: response.data.map((anime) =>
+          this.mapJikanAnimeToAnime(anime)
+        ),
+        pagination: {
+          currentPage: response.pagination.current_page,
+          lastPage: response.pagination.last_visible_page,
+          hasNextPage: response.pagination.has_next_page,
+        },
+      })),
+      catchError(
+        this.handleError<PaginatedAnimeResponse>('getAnimeWithPagination', {
+          animeList: [],
+          pagination: { currentPage: 1, lastPage: 1, hasNextPage: false },
+        })
+      )
+    );
   }
 
   searchAnimeFromAPI(query: string, page: number = 1): Observable<Anime[]> {

@@ -5,16 +5,126 @@
       <p>Explore top-rated anime from MyAnimeList</p>
     </div>
 
-    <!-- Loading State -->
-    <div
-      *ngIf="animeList$ | async as animeList; else loading"
-      class="anime-grid"
-    >
-      <app-anime-card
-        *ngFor="let anime of animeList"
-        [anime]="anime"
-      ></app-anime-card>
+    <!-- Filters and Sorting Section -->
+    <div class="filters-section">
+      <div class="filter-group">
+        <label for="status-filter">Status:</label>
+        <select
+          id="status-filter"
+          [(ngModel)]="filters.status"
+          (change)="onFilterChange()"
+          class="filter-select"
+        >
+          <option [value]="option.value" *ngFor="let option of statusOptions">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="sort-by">Sort By:</label>
+        <select
+          id="sort-by"
+          [(ngModel)]="filters.orderBy"
+          (change)="onSortChange()"
+          class="filter-select"
+        >
+          <option [value]="option.value" *ngFor="let option of sortOptions">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="sort-direction">Order:</label>
+        <select
+          id="sort-direction"
+          [(ngModel)]="filters.sort"
+          (change)="onSortChange()"
+          class="filter-select"
+        >
+          <option
+            [value]="option.value"
+            *ngFor="let option of sortDirectionOptions"
+          >
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
     </div>
+
+    <!-- Anime Grid -->
+    <div *ngIf="animeData$ | async as data; else loading">
+      <div class="anime-grid" *ngIf="data.animeList.length > 0; else noResults">
+        <app-anime-card
+          *ngFor="let anime of data.animeList"
+          [anime]="anime"
+        ></app-anime-card>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination" *ngIf="data.animeList.length > 0">
+        <button
+          class="pagination-btn"
+          (click)="prevPage()"
+          [disabled]="currentPage === 1"
+        >
+          ← Previous
+        </button>
+
+        <div class="page-numbers">
+          <button
+            *ngIf="currentPage > 3"
+            class="page-btn"
+            (click)="goToPage(1)"
+          >
+            1
+          </button>
+          <span *ngIf="currentPage > 3" class="page-ellipsis">...</span>
+
+          <button
+            *ngFor="let page of getPageNumbers(data.pagination.lastPage)"
+            class="page-btn"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+
+          <span
+            *ngIf="currentPage < data.pagination.lastPage - 2"
+            class="page-ellipsis"
+            >...</span
+          >
+          <button
+            *ngIf="currentPage < data.pagination.lastPage - 2"
+            class="page-btn"
+            (click)="goToPage(data.pagination.lastPage)"
+          >
+            {{ data.pagination.lastPage }}
+          </button>
+        </div>
+
+        <button
+          class="pagination-btn"
+          (click)="nextPage()"
+          [disabled]="!data.pagination.hasNextPage"
+        >
+          Next →
+        </button>
+      </div>
+
+      <div class="page-info">
+        <p>Page {{ currentPage }} of {{ data.pagination.lastPage }}</p>
+      </div>
+    </div>
+
+    <!-- No Results Template -->
+    <ng-template #noResults>
+      <div class="no-results">
+        <p>No anime found with the current filters.</p>
+      </div>
+    </ng-template>
 
     <!-- Loading Template -->
     <ng-template #loading>

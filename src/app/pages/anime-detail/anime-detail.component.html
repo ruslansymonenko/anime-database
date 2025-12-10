@@ -1,0 +1,67 @@
+<div class="anime-detail-page">
+  <div class="container">
+    <ng-container *ngIf="anime$ | async as anime; else notFound">
+      <div class="back-button">
+        <app-button (click)="goBack()">← Back to List</app-button>
+      </div>
+
+      <div class="detail-content">
+        <div class="detail-image">
+          <img
+            [src]="anime.imageUrl ?? '/no-img.jpg'"
+            [alt]="anime.title"
+            (error)="onImageError($event)"
+          />
+          <div class="status-badge" [ngClass]="anime.status.toLowerCase()">
+            {{ anime.status }}
+          </div>
+        </div>
+
+        <div class="detail-info">
+          <h1 class="title">{{ anime.title }}</h1>
+
+          <div class="meta-info">
+            <div class="meta-item">
+              <span class="label">Rating:</span>
+              <span class="value">⭐ {{ anime.rating }}/10</span>
+            </div>
+            <div class="meta-item">
+              <span class="label">Episodes:</span>
+              <span class="value">{{ anime.episodes }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="label">Year:</span>
+              <span class="value">{{ anime.year }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="label">Status:</span>
+              <span class="value">{{ anime.status }}</span>
+            </div>
+          </div>
+
+          <div class="genres-section">
+            <h3>Genres</h3>
+            <div class="genres">
+              <span class="genre-tag" *ngFor="let genre of anime.genres">{{
+                genre
+              }}</span>
+            </div>
+          </div>
+
+          <div class="description-section">
+            <h3>Synopsis</h3>
+            <p class="description">{{ anime.description }}</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #notFound>
+      <div class="not-found">
+        <h2>Anime Not Found</h2>
+        <p>The anime you're looking for doesn't exist or couldn't be loaded.</p>
+        <app-button (click)="goBack()">Back to List</app-button>
+      </div>
+    </ng-template>
+  </div>
+</div>
