@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Observable } from 'rxjs';
 import { AnimeCardComponent } from '../../components/anime-card/anime-card.component';
 import { AnimeService } from '../../services/anime.service';
 import { Anime } from '../../models/anime.model';
@@ -11,11 +12,17 @@ import { Anime } from '../../models/anime.model';
   styleUrl: './anime-list.component.css',
 })
 export class AnimeListComponent implements OnInit {
-  animeList: Anime[] = [];
+  animeList$!: Observable<Anime[]>;
+  isLoading = true;
 
   constructor(private animeService: AnimeService) {}
 
   ngOnInit(): void {
-    this.animeList = this.animeService.getAnimeList();
+    this.loadAnimeFromAPI();
+  }
+
+  loadAnimeFromAPI(): void {
+    this.isLoading = true;
+    this.animeList$ = this.animeService.getTopAnimeFromAPI(1, 25);
   }
 }

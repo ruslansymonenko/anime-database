@@ -2,14 +2,25 @@
   <div class="container">
     <div class="page-header">
       <h1>Anime Collection</h1>
-      <p>Explore our curated collection of anime series and movies</p>
+      <p>Explore top-rated anime from MyAnimeList</p>
     </div>
 
-    <div class="anime-grid">
+    <!-- Loading State -->
+    <div
+      *ngIf="animeList$ | async as animeList; else loading"
+      class="anime-grid"
+    >
       <app-anime-card
         *ngFor="let anime of animeList"
         [anime]="anime"
       ></app-anime-card>
     </div>
+
+    <!-- Loading Template -->
+    <ng-template #loading>
+      <div class="loading-state">
+        <p>Loading anime data...</p>
+      </div>
+    </ng-template>
   </div>
 </div>
